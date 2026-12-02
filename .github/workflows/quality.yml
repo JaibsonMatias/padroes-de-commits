@@ -1,0 +1,22 @@
+name: Quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Validate documentation
+        run: |
+          test -s README.md
+          test -s CONTRIBUTING.md
+          git diff --check
